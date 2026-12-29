@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Button &amp; Broom — Curling</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="rink-wrap">
+  <canvas id="rink" width="860" height="720" aria-label="Curling sheet"></canvas>
+  <aside id="panel">
+    <h1>Button <span>&amp;</span> Broom</h1>
+    <p class="sub">Curling · 6 stones a side · 4 ends</p>
+    <div id="scoreboard"></div>
+    <div id="turn-line"></div>
+    <div id="stones-left"></div>
+    <label id="power-label">Delivery weight <span id="power-val"></span></label>
+    <div id="power-track"><div id="power-fill"></div><div id="power-mark"></div></div>
+    <div class="row">
+      <button id="spin-btn" type="button">Turn: in-turn ↻</button>
+      <button id="theme-btn" type="button">Night ice</button>
+    </div>
+    <p id="message"></p>
+    <div id="howto">
+      <h2>How to play</h2>
+      <ul>
+        <li><b>Aim</b> with the mouse — the dotted line is your line.</li>
+        <li><b>Hold</b> mouse or Space to charge weight, <b>release</b> to deliver. The notch is draw weight to the house.</li>
+        <li><b>Sweep</b> by holding mouse / Space while your stone slides: less friction, straighter line, visible broom marks.</li>
+        <li>Closest stone to the button scores; every stone beating the other side's best counts. Scoring side gives up the hammer.</li>
+      </ul>
+    </div>
+    <button id="new-btn" type="button">New match</button>
+  </aside>
+</main>
+<script src="src/score.js"></script>
+<script src="src/physics.js"></script>
+<script src="src/audio.js"></script>
+<script src="src/ai.js"></script>
+<script src="src/render.js"></script>
+<script src="src/input.js"></script>
+<script src="src/main.js"></script>
+</body>
+</html>
