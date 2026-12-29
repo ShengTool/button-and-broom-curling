@@ -109,6 +109,7 @@ function refreshHud() {
   document.getElementById('scoreboard').innerHTML =
     `<table><tr>${head.join('')}</tr>${rows.join('')}</table>`;
   document.getElementById('turn-line').textContent = state.matchOver ? 'Match complete'
+    : state.phase === 'between' ? `End ${state.end} of ${SHEET.endsInMatch} — next end soon`
     : `End ${state.end} of ${SHEET.endsInMatch} — ${state.turn === 0 ? 'your' : 'rival'} stone`;
   const pips = TEAMS.map(team => {
     const left = SHEET.stonesPerEnd - state.thrown[team.id];
@@ -186,8 +187,21 @@ function stageScene(name) {
     put(0, 470, 140, 1.1); put(1, 430, 262, 0); put(1, 366, 150, -0.5);
     state.thrown = [6, 6]; state.phase = 'between'; state.settleTimer = 999;
     state.endScores.push([2, 0]); state.totals = [4, 1]; state.hammer = 1;
+    state.end = 4; // finishEnd() advances the end before the between pause
     setMessage('You score 2 in end 3. Hammer goes to the rival.');
-  } else { // cover + sweep: a stone sliding in, brooms working
+  } else if (name === 'sweep') { // night ice: rival draw curling in late
+    state.night = true;
+    document.body.classList.add('night');
+    document.getElementById('theme-btn').textContent = 'Day ice';
+    state.endScores = [[0, 2]]; state.totals = [0, 2]; state.end = 2; state.hammer = 0;
+    put(0, 430, 166, -0.4); put(1, 472, 210, 0.8); put(0, 398, 238, 0.1);
+    const sliding = put(1, 462, 330, -0.6);
+    sliding.vx = -14; sliding.vy = -88; sliding.spin = -1; sliding.moving = true;
+    state.deliveredStone = sliding; state.turn = 1; state.phase = 'sliding';
+    for (let i = 0; i < 20; i++)
+      state.sweepTrail.push({ x: 486 - i * 0.9, y: 500 - i * 8.2 });
+    setMessage('Night ice. The rival draw is curling late — watch the line.');
+  } else { // cover: a stone sliding in, brooms working
     put(0, 418, 158, 0.7); put(1, 458, 190, -0.5); put(0, 392, 214, 0.2);
     put(1, 430, 268, 0.9); put(0, 478, 150, -1.0);
     const sliding = put(0, 444, 402, 0.3);
@@ -197,7 +211,7 @@ function stageScene(name) {
     for (let i = 0; i < 24; i++)
       state.sweepTrail.push({ x: 450 - i * 0.3, y: 596 - i * 7.8 });
     setMessage('Sweep! Sweep! Bring it home to the button.');
-    if (name === 'cover') state.frozen = false;
+    state.frozen = false;
   }
   refreshHud();
 }
